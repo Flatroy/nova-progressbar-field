@@ -17,7 +17,7 @@
                     <span class="pg-bar" ref="chartContainer"></span>
                 </p>
                 <div v-else-if="fieldValue && shouldDisplayAsHtml" v-html="field.value"></div>
-                <p v-else>&mdash;</p>
+                <p v-else class="text-90">{{ field.nullLabel || '—' }}</p>
             </slot>
         </div>
     </div>
@@ -44,6 +44,9 @@
             };
         },
         mounted: function () {
+            if (!this.fieldValue) {
+                return;
+            }
             for (const key in this.field.options) {
                 if (this.field.options.hasOwnProperty(key)) {
                     this.options[key] = this.field.options[key];
