@@ -56,4 +56,14 @@ class FieldProgressbar extends Field
     {
         return $this->withMeta(['subtitle' => $subtitle]);
     }
+
+    /**
+     * set label to show when value is null
+     *
+     * @return $this
+     */
+    public function nullLabel(string $label)
+    {
+        return $this->withMeta(['nullLabel' => $label]);
+    }
 }

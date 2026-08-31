@@ -132,6 +132,19 @@ public function cards(NovaRequest $request)
     ];
 }
 ```
+### Custom label for null values
+
+```php
+public function cards(NovaRequest $request)
+{
+    return [
+        FieldProgressbar::make('Awesomeness')
+            ->nullLabel('no value'),
+    ];
+}
+```
+
+If no label is provided, an em dash (`—`) will be displayed for null values.
 
 Feel free to come with suggestions for improvements.
 
